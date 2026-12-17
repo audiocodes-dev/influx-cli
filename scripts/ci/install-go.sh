@@ -1,26 +1,26 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
-declare -r GO_VERSION=1.27.3
+declare -r GO_VERSION=1.27.5
 
 # Hashes are from the table at https://golang.org/dl/
 function go_hash () {
   case $1 in
     linux_amd64)
       # linux-amd64.tar.gz
-      echo 65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40
+      echo 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
       ;;
     linux_arm64)
       # linux-arm64.tar.gz
-      echo a06e99309dbcbdca1a8ccd2282c3ee146e55930886e26b4f1193269587165f49
+      echo 6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb
       ;;
     mac)
       # darwin-amd64.tar.gz
-      echo b6f8e931e4ab497fcde6da8ae4499a58f9d258e55c8a80824a516eae5950a750
+      echo 830cfc7aa9cac957f03908131bee2a0e0e5d5b22f1596e2b5dcdd8740e1ee597
       ;;
     windows)
       # windows-amd64.zip
-      echo f26081f438319757f8a1b46d7d0b2c5ec7583d4038e485e0aa725cfde7885fff
+      echo d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847
       ;;
   esac
 }

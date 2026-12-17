@@ -1,0 +1,34 @@
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+name: Release
+jobs:
+  publish:
+    strategy:
+      matrix:
+        arch:
+          - amd64
+          - arm64
+    name: Build linux ${{ matrix.arch }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: Build
+        run: |
+          GOOS=linux GOARCH=${{ matrix.arch }} COMMIT=$GITHUB_SHA VERSION=$GITHUB_REF_NAME LDFLAGS='-w -s' make
+          cp bin/linux/${{ matrix.arch }}/influx influx_linux_${{ matrix.arch }}
+      - name: Test version
+        if: matrix.arch == 'amd64'
+        run: ./influx_linux_amd64 version
+      - name: Upload binary to release
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: influx_linux_${{ matrix.arch }}
+          asset_name: influx_linux_${{ matrix.arch }}
+          tag: ${{ github.ref }}
